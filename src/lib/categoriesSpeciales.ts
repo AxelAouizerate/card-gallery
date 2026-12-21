@@ -32,16 +32,28 @@ export const CATEGORIES_META: { id: CategorieId; titre: string; photo: string | 
     id: "introuvables",
     titre: "Sets introuvables",
     photo: "/img/dcr-fr016-g.jpg",
-    description: "Des trésors que le temps a engloutis — LDC, DCR entiers et les 1ères éditions de TDGS, LDD-F, CSOC ont quasiment disparu du marché. Ici, la légende redevient accessible, triée par valeur.",
+    description: "Des trésors que le temps a engloutis : les foils de DCR, les LDC et les 1ères éditions de TDGS, LDD-F et CSOC en haut grade. Triés par valeur.",
   },
 ];
 
 const SETS_ICONIQUES = ["LDD-F", "MRD", "MDM", "SDP-F"];
-// LDC/DCR entiers (deja rares en soi) + trois gros sets uniquement en 1ere
-// edition (les tirages ulterieurs de TDGS/LDD-F/CSOC sont bien plus
-// courants) — precision d'Axel du 2026-09-06.
-const SETS_INTROUVABLES = ["LDC", "DCR"];
+// Regles d'Axel du 2026-12-21 :
+// - DCR : toutes les foils, gradees ou non ;
+// - LDC : Ultra et Secret gradees 7+, Super gradees 9+ ;
+// - TDGS, LDD-F, CSOC (1ere edition) : uniquement gradees 8+.
 const SETS_INTROUVABLES_1ERE_ED = ["TDGS", "LDD-F", "CSOC"];
+const NON_FOILS = ["", "commune", "common", "rare"];
+
+function estIntrouvable(c: Card): boolean {
+  const note = c.grade ? parseFloat(c.grade) : 0;
+  const rarete = (c.rarete || "").trim().toLowerCase();
+  if (memeSet(c.set, ["DCR"])) return !NON_FOILS.includes(rarete);
+  if (memeSet(c.set, ["LDC"])) {
+    if (rarete.startsWith("ultra") || rarete.startsWith("secret")) return note >= 7;
+    return rarete.startsWith("super") && note >= 9;
+  }
+  return memeSet(c.set, SETS_INTROUVABLES_1ERE_ED) && Boolean(c.is_1st) && note >= 8;
+}
 
 // Les cartes d'Axel sont francaises : dans cards.json, un meme set se
 // retrouve parfois code en clair ("TDGS") et parfois avec le suffixe
@@ -66,9 +78,6 @@ export function filtreCategorieSpeciale(id: CategorieId, c: Card): boolean {
     case "ultimate":
       return c.rarete === "Ultimate";
     case "introuvables":
-      return (
-        memeSet(c.set, SETS_INTROUVABLES) ||
-        (memeSet(c.set, SETS_INTROUVABLES_1ERE_ED) && Boolean(c.is_1st))
-      );
+      return estIntrouvable(c);
   }
 }
