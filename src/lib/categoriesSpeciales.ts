@@ -32,7 +32,7 @@ export const CATEGORIES_META: { id: CategorieId; titre: string; photo: string | 
     id: "introuvables",
     titre: "Sets introuvables",
     photo: "/img/dcr-fr016-g.jpg",
-    description: "Des trésors que le temps a engloutis : les foils de DCR, les LDC et les 1ères éditions de TDGS, LDD-F et CSOC en haut grade. Triés par valeur.",
+    description: "Des trésors que le temps a engloutis : les foils de DCR, les LDC et les 1ères éditions de TDGS, LDD-F, CSOC, DREV et SOVR en haut grade. Triés par valeur.",
   },
 ];
 
@@ -40,8 +40,8 @@ const SETS_ICONIQUES = ["LDD-F", "MRD", "MDM", "SDP-F"];
 // Regles d'Axel du 2026-12-21 :
 // - DCR : toutes les foils, gradees ou non ;
 // - LDC : Ultra et Secret gradees 7+, Super gradees 9+ ;
-// - TDGS, LDD-F, CSOC (1ere edition) : uniquement gradees 8+.
-const SETS_INTROUVABLES_1ERE_ED = ["TDGS", "LDD-F", "CSOC"];
+// - TDGS, LDD-F, CSOC, DREV, SOVR (1ere edition) : uniquement gradees 8+.
+const SETS_INTROUVABLES_1ERE_ED = ["TDGS", "LDD-F", "CSOC", "DREV", "SOVR"];
 const NON_FOILS = ["", "commune", "common", "rare"];
 
 function estIntrouvable(c: Card): boolean {
