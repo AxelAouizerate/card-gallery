@@ -39,28 +39,3 @@ body {
   font-feature-settings: "tnum" 1;
   letter-spacing: 0.01em;
 }
-
-/* Bordure brillante pour une mise en valeur exceptionnelle (piece unique
-   tres haut de gamme, ex: Shinato 6995E) - a poser a la main sur une carte
-   a la fois, jamais generalise. Demande d'Axel du 2026-09-20, renforcee
-   (plus visible, halo qui deborde plus largement sur les cotes) le meme jour
-   suite a son retour "je veux que l'effet soit plus fort". Trois couches :
-   un coeur net, un halo moyen, un halo large et diffus qui porte le "debordement".
-*/
-@keyframes glow-legendaire {
-  0%, 100% {
-    box-shadow:
-      0 0 16px 4px rgba(251, 191, 36, 0.75),
-      0 0 34px 12px rgba(251, 191, 36, 0.5),
-      0 0 60px 22px rgba(251, 191, 36, 0.25);
-  }
-  50% {
-    box-shadow:
-      0 0 28px 8px rgba(251, 191, 36, 1),
-      0 0 58px 20px rgba(251, 191, 36, 0.7),
-      0 0 95px 34px rgba(251, 191, 36, 0.4);
-  }
-}
-.glow-legendaire {
-  animation: glow-legendaire 2s ease-in-out infinite;
-}
