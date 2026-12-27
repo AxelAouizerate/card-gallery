@@ -1,10 +1,20 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { login, type AuthState } from "@/app/actions/auth";
 
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
+}
+
+function LoginForm() {
+  const next = useSearchParams().get("next") ?? "";
   const [state, formAction, pending] = useActionState<AuthState, FormData>(login, {});
 
   return (
@@ -18,6 +28,7 @@ export default function LoginPage() {
           </Link>
         </p>
         <form action={formAction} className="space-y-3">
+          <input type="hidden" name="next" value={next} />
           <Field name="email" label="Email" type="email" required />
           <Field name="password" label="Mot de passe" type="password" required />
           {state?.error && (
